@@ -1,0 +1,48 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/app
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/nocturne_db
+      - API_KEY=dev-key-123
+      - SKIP_MIGRATIONS=true
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: nocturne_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  honeypot-forwarder:
+    image: python:3.11-slim
+    depends_on:
+      - backend
+    volumes:
+      # mount a host directory where Cowrie writes logs; for PoC put sample logs in ./cowrie_log
+      - ./cowrie_log:/cowrie/log:ro
+      - ./tools:/app/tools:ro
+    working_dir: /app/tools
+    environment:
+      - COWRIE_LOG_PATH=/cowrie/log/cowrie.json
+      - NOCTURNE_URL=http://backend:80/alerts/
+      - API_KEY=dev-key-123
+      - POLL_INTERVAL=1.0
+    command: ["python", "honeypot_forwarder.py"]
+
+volumes:
+  postgres_data:

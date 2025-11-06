@@ -1,0 +1,10 @@
+fastapi~=0.119.1
+uvicorn[standard]
+sqlalchemy~=2.0.41
+asyncpg
+databases~=0.9.0
+python-dotenv~=1.1.1
+psycopg2-binary
+pydantic~=2.11.7
+alembic
+ctransformers[cuda]>=0.2.27
