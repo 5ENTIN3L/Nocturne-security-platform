@@ -1,0 +1,22 @@
+# --- Environment & Secrets ---
+# Ignore environment files that contain secrets like API keys and database URLs.
+.env
+.env.*
+
+# --- Python ---
+# Ignore Python cache files, compiled files, and virtual environments.
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+
+# --- Generated Data & Models ---
+# Ignore the training data file and any locally downloaded LLM models.
+training_data.jsonl
+/models/
+
+# --- IDE & Editor ---
+# Ignore configuration files from common editors.
+.vscode/
+.idea/

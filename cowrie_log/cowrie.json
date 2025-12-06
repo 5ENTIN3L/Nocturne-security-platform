@@ -1,0 +1,12 @@
+[
+{"timestamp": "2025-11-03T12:00:00Z", "eventid": "cowrie.login.failed", "src_ip": "10.0.0.55", "message": "failed login for user root"},
+{"timestamp": "2025-11-03T12:00:05Z", "eventid": "cowrie.session.connect", "src_ip": "10.0.0.66", "message": "connection to SSH port"},
+{"timestamp": "2025-11-03T12:00:10Z", "eventid": "cowrie.command.input", "src_ip": "10.0.0.77", "message": "suspicious wget download"},
+{"timestamp": "2025-11-03T12:00:15Z", "eventid": "cowrie.session.file_download", "src_ip": "10.0.0.55", "message": "downloaded suspicious binary"},
+{"timestamp": "2025-11-03T12:00:45Z", "eventid": "cowrie.login.success", "src_ip": "10.0.88", "message": "successful login for user admin"},
+{"timestamp": "2025-11-03T12:01:00Z", "eventid": "cowrie.command.input", "src_ip": "10.0.99", "message": "executed rm -rf /"},
+{"timestamp": "2025-11-03T12:01:15Z", "eventid": "cowrie.session.disconnect", "src_ip": "10.0.66", "message": "disconnected from SSH session"},
+{"timestamp": "2025-11-03T12:01:30Z", "eventid": "cowrie.login.failed", "src_ip": "10.0.55", "message": "failed login for user guest"},
+{"timestamp": "2025-11-03T12:01:45Z", "eventid": "cowrie.session.connect", "src_ip": "10.0.77", "message": "connection to SSH port"},
+{"timestamp": "2025-11-03T12:02:00Z", "eventid": "cowrie.command.input", "src_ip": "10.0.88", "message": "attempted privilege escalation"}
+]
